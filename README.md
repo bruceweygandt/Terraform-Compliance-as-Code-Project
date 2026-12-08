@@ -401,9 +401,9 @@ The scenario, application code and dataset belong to AWS Academy and are not inc
 
 ---
 
-## Neal's RDS compliance control
+## RDS compliance control
 
-Beyond the FedRAMP 20x network-traffic indicator, Neal added an independently tested RDS
+Beyond the FedRAMP 20x network-traffic indicator, the project includes an independently tested RDS
 data-protection check. It verifies that RDS MySQL has storage encryption enabled, is not publicly
 accessible, has backup retention enabled, accepts only restricted MySQL ingress, and has no
 database egress rules.
