@@ -13,7 +13,6 @@
 </div>
 
 ---
-
 ## In one minute
 
 A small research nonprofit ran its PHP website and MySQL database on a single public server and
@@ -390,17 +389,6 @@ and collected evidence are never committed. Every commit is scanned with
 - [ ] Collect evidence on a 3-day schedule and upload it to a GRC platform
 - [ ] Checkov scan of this Terraform as a gate before every apply
 
----
-
-<div align="center">
-
-Built by **Bruce Weygandt** as a solo capstone for a cloud security course.<br/>
-The scenario, application code and dataset belong to AWS Academy and are not included here.
-
-</div>
-
----
-
 ## RDS compliance control
 
 Beyond the FedRAMP 20x network-traffic indicator, the project includes an independently tested RDS
@@ -421,3 +409,4 @@ egress, missing RDS instances, and encryption failures. GitHub Actions runs the 
 Terraform formatting/validation for pull requests and pushes.
 
 ---
+
