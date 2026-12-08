@@ -329,7 +329,9 @@ I would add:
 ├── README.md
 ├── .gitignore                      # state, tfvars, lab material, local evidence
 ├── scripts/
-│   └── stack.sh                    # up | down | status: the cost switch
+│   ├── stack.sh                    # up | down | status: the cost switch
+│   ├── rds_compliance_check.py     # RDS data protection control
+│   └── test_rds_compliance_check.py # tests for the RDS control
 └── terraform/
     ├── versions.tf                 # provider and version pins, default tags
     ├── variables.tf                # inputs, including the cost switch
@@ -396,3 +398,22 @@ Built by **Bruce Weygandt** as a solo capstone for a cloud security course.<br/>
 The scenario, application code and dataset belong to AWS Academy and are not included here.
 
 </div>
+
+---
+
+## Neal's RDS compliance control
+
+Beyond the FedRAMP 20x network-traffic indicator, Neal added an independently tested RDS
+data-protection check. It verifies that RDS MySQL has storage encryption enabled, is not publicly
+accessible, has backup retention enabled, accepts only restricted MySQL ingress, and has no
+database egress rules.
+
+```bash
+python3 scripts/rds_compliance_check.py --profile aca-lab --json
+python3 scripts/test_rds_compliance_check.py
+```
+
+The live check uses AWS CLI read-only APIs. The synthetic tests cover compliant evidence, public
+access, internet-open MySQL ingress, and database egress.
+
+---

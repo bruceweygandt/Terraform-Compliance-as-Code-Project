@@ -14,3 +14,5 @@ phase*-plan.txt
 _evidence-local/
 _vendor/
 terraform/imports_nat.tf
+__pycache__/
+*.py[cod]
