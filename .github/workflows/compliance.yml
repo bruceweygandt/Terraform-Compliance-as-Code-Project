@@ -1,0 +1,52 @@
+name: IaC and Compliance Checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - rds-compliance-control
+
+permissions:
+  contents: read
+
+jobs:
+  python-compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run RDS compliance unit tests
+        run: python scripts/test_rds_compliance_check.py
+
+      - name: Verify compliant fixture passes
+        run: python scripts/rds_compliance_check.py --fixture scripts/fixtures/rds_compliant.json --json
+
+      - name: Verify noncompliant fixture fails
+        shell: bash
+        run: |
+          set +e
+          output=$(python scripts/rds_compliance_check.py --fixture scripts/fixtures/rds_noncompliant.json --json)
+          status=$?
+          echo "$output"
+          test "$status" -eq 1
+
+  terraform-format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Check Terraform formatting
+        run: terraform fmt -check -recursive terraform
+
+      - name: Initialize Terraform without a backend
+        run: terraform -chdir=terraform init -backend=false
+
+      - name: Validate Terraform configuration
+        run: terraform -chdir=terraform validate

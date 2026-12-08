@@ -410,10 +410,14 @@ database egress rules.
 
 ```bash
 python3 scripts/rds_compliance_check.py --profile aca-lab --json
+python3 scripts/rds_compliance_check.py --fixture scripts/fixtures/rds_compliant.json --json
+python3 scripts/rds_compliance_check.py --fixture scripts/fixtures/rds_noncompliant.json --json
 python3 scripts/test_rds_compliance_check.py
 ```
 
-The live check uses AWS CLI read-only APIs. The synthetic tests cover compliant evidence, public
-access, internet-open MySQL ingress, and database egress.
+The live check uses AWS CLI read-only APIs. Committed fixtures provide reproducible PASS and
+FAIL examples, while synthetic tests cover public access, internet-open MySQL ingress, database
+egress, missing RDS instances, and encryption failures. GitHub Actions runs the Python tests and
+Terraform formatting/validation for pull requests and pushes.
 
 ---

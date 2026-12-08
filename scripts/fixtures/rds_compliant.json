@@ -1,0 +1,25 @@
+{
+  "instances": [
+    {
+      "DBInstanceIdentifier": "aca-capstone-mysql",
+      "StorageEncrypted": true,
+      "PubliclyAccessible": false,
+      "BackupRetentionPeriod": 1
+    }
+  ],
+  "security_groups": [
+    {
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 3306,
+          "ToPort": 3306,
+          "UserIdGroupPairs": [
+            { "GroupId": "sg-app" }
+          ]
+        }
+      ],
+      "IpPermissionsEgress": []
+    }
+  ]
+}

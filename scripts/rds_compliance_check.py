@@ -5,6 +5,7 @@ import argparse
 import json
 import subprocess
 import sys
+from datetime import datetime, timezone
 from typing import Any, Iterable
 
 
@@ -75,6 +76,7 @@ def evaluate(evidence: dict[str, Any]) -> dict[str, Any]:
             "status": "FAIL",
             "checks": checks,
             "details": {"rds_instances_found": len(instances)},
+            "evaluation_timestamp": datetime.now(timezone.utc).isoformat(),
         }
 
     instance = instances[0]
@@ -124,6 +126,7 @@ def evaluate(evidence: dict[str, Any]) -> dict[str, Any]:
             "rds_identifier": instance.get("DBInstanceIdentifier"),
             "backup_retention_days": backup_retention,
         },
+        "evaluation_timestamp": datetime.now(timezone.utc).isoformat(),
     }
 
 

@@ -1,5 +1,6 @@
 import copy
 import importlib.util
+import json
 import unittest
 from pathlib import Path
 
@@ -51,6 +52,19 @@ class RdsComplianceCheckTests(unittest.TestCase):
             "IpProtocol": "-1", "IpRanges": [{"CidrIp": "0.0.0.0/0"}]
         }]
         self.assertEqual(MODULE.evaluate(evidence)["status"], "FAIL")
+
+    def test_compliant_fixture_passes(self):
+        with open(SCRIPT.parent / "fixtures" / "rds_compliant.json", encoding="utf-8") as file:
+            evidence = json.load(file)
+        self.assertEqual(MODULE.evaluate(evidence)["status"], "PASS")
+
+    def test_noncompliant_fixture_fails(self):
+        with open(SCRIPT.parent / "fixtures" / "rds_noncompliant.json", encoding="utf-8") as file:
+            evidence = json.load(file)
+        self.assertEqual(MODULE.evaluate(evidence)["status"], "FAIL")
+
+    def test_missing_instance_fails(self):
+        self.assertEqual(MODULE.evaluate({"instances": [], "security_groups": []})["status"], "FAIL")
 
 
 if __name__ == "__main__":
